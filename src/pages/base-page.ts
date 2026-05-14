@@ -1,16 +1,15 @@
 import { Locator, Page } from '@playwright/test';
 
 export abstract class BasePage {
-  protected readonly page: Page;
-
   readonly burgerMenuButton: Locator;
   readonly burgerMenuCloseButton: Locator;
   readonly shoppingCartLink: Locator;
   readonly shoppingCartBadge: Locator;
   readonly logoutLink: Locator;
   readonly pageTitle: Locator;
+  protected readonly page: Page;
 
-  constructor(page: Page) {
+  protected constructor(page: Page) {
     this.page = page;
     this.burgerMenuButton = page.locator("//button[@id='react-burger-menu-btn']");
     this.burgerMenuCloseButton = page.locator("//button[@id='react-burger-cross-btn']");

@@ -1,14 +1,13 @@
 import { Locator, Page } from '@playwright/test';
-import { SauceDemoUser } from '../test-data/users';
+import { SauceDemoUser } from '@test-data/users';
 
 export class LoginPage {
-  private readonly page: Page;
-
   readonly usernameInput: Locator;
   readonly passwordInput: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
   readonly errorCloseButton: Locator;
+  private readonly page: Page;
 
   constructor(page: Page) {
     this.page = page;
@@ -21,7 +20,7 @@ export class LoginPage {
 
   async navigate(): Promise<void> {
     await this.page.goto('/');
-    await this.page.waitForLoadState('networkidle');
+    await this.loginButton.waitFor({ state: 'visible' });
   }
 
   async login(user: SauceDemoUser): Promise<void> {

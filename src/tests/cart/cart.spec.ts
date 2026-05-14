@@ -1,9 +1,7 @@
-import { test, expect } from '../../configuration/global-test-options';
-import { PRODUCTS, URLS } from '../../utilities/constants';
+import { expect, test } from '@config/global-test-options';
+import { PRODUCTS, URLS } from '@utils/constants';
 
 test.describe('Cart Module', () => {
-  // --- Boundary Value Analysis: empty cart state ---
-
   test(
     'TC-CART-001: Empty cart shows zero items and no cart badge',
     { tag: ['@positive', '@P2'] },
@@ -17,8 +15,6 @@ test.describe('Cart Module', () => {
       await expect(pageManager.onCartPage().shoppingCartBadge).not.toBeVisible();
     },
   );
-
-  // --- Equivalence Partitioning: item details persisted in cart ---
 
   test(
     'TC-CART-002: Added product appears in cart with correct name and quantity',
@@ -37,8 +33,6 @@ test.describe('Cart Module', () => {
     },
   );
 
-  // --- State Transition: remove item from cart reduces count to zero ---
-
   test(
     'TC-CART-003: Removing item from cart reduces count to zero and clears badge',
     { tag: ['@positive', '@P2'] },
@@ -56,8 +50,6 @@ test.describe('Cart Module', () => {
     },
   );
 
-  // --- State Transition: continue shopping returns to inventory ---
-
   test(
     'TC-CART-004: Continue Shopping from cart navigates back to inventory',
     { tag: ['@positive', '@P2'] },
@@ -73,8 +65,6 @@ test.describe('Cart Module', () => {
       await expect(pageManager.onInventoryPage().inventoryList).toBeVisible();
     },
   );
-
-  // --- State Transition: multiple items added, both appear in cart ---
 
   test(
     'TC-CART-005: Two products added from inventory both appear in cart',

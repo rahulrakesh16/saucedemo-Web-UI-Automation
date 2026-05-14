@@ -17,7 +17,7 @@ export class CartPage extends BasePage {
 
   async navigate(): Promise<void> {
     await this.page.goto('/cart.html');
-    await this.page.waitForLoadState('networkidle');
+    await this.cartList.waitFor({ state: 'visible' });
   }
 
   getItemName(position: number): Locator {

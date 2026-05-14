@@ -1,12 +1,10 @@
-import { test, expect } from '../../configuration/global-test-options';
-import { INVENTORY, PRODUCTS, URLS } from '../../utilities/constants';
+import { expect, test } from '@config/global-test-options';
+import { INVENTORY, PRODUCTS, URLS } from '@utils/constants';
 
 test.describe('Inventory Module', () => {
   test.beforeEach(async ({ pageManager }) => {
     await pageManager.onInventoryPage().navigate();
   });
-
-  // --- Positive: cart state transitions ---
 
   test(
     'TC-INV-001: Add product to cart increments badge and changes button to Remove',
@@ -23,8 +21,6 @@ test.describe('Inventory Module', () => {
     },
   );
 
-  // --- State Transition: add → add more → verify count ---
-
   test(
     'TC-INV-002: Adding multiple products reflects correct cart badge count',
     { tag: ['@positive', '@P1'] },
@@ -36,8 +32,6 @@ test.describe('Inventory Module', () => {
       expect(badgeCount).toBe(2);
     },
   );
-
-  // --- State Transition: add → remove → verify badge gone ---
 
   test(
     'TC-INV-003: Removing added product decrements badge count to zero',
@@ -52,8 +46,6 @@ test.describe('Inventory Module', () => {
     },
   );
 
-  // --- Boundary Value Analysis: total product count ---
-
   test(
     'TC-INV-004: Inventory page displays all six products',
     { tag: ['@positive', '@P2'] },
@@ -62,8 +54,6 @@ test.describe('Inventory Module', () => {
       expect(count).toBe(INVENTORY.TOTAL_PRODUCT_COUNT);
     },
   );
-
-  // --- Equivalence Partitioning: sort — price ascending ---
 
   test(
     'TC-INV-005: Sort by price low to high shows cheapest product first',
@@ -76,8 +66,6 @@ test.describe('Inventory Module', () => {
     },
   );
 
-  // --- Equivalence Partitioning: sort — price descending ---
-
   test(
     'TC-INV-006: Sort by price high to low shows most expensive product first',
     { tag: ['@positive', '@P2'] },
@@ -88,8 +76,6 @@ test.describe('Inventory Module', () => {
       expect(firstProductName).toBe(INVENTORY.MOST_EXPENSIVE_PRODUCT_NAME);
     },
   );
-
-  // --- Equivalence Partitioning: sort — name descending ---
 
   test(
     'TC-INV-007: Sort by name Z to A shows alphabetically last product first',
@@ -111,8 +97,7 @@ test.describe('Inventory Module — Unauthenticated', () => {
     { tag: ['@negative', '@P1'] },
     async ({ pageManager }) => {
       await pageManager.page.goto(URLS.INVENTORY);
-      await pageManager.page.waitForLoadState('networkidle');
-
+      await pageManager.page.waitForURL('/');
       await expect(pageManager.page).toHaveURL('/');
       await expect(pageManager.onLoginPage().loginButton).toBeVisible();
     },

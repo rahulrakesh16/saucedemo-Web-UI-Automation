@@ -10,7 +10,7 @@ npx playwright install chromium
 npm test
 ```
 
-Git hooks are installed automatically via `husky` during `npm install`.
+Git hooks are installed automatically via `husky` during `npm install`. All 31 tests should pass on a clean setup.
 
 ## Branching Strategy
 
@@ -64,22 +64,71 @@ The `commit-msg` hook validates format automatically. Invalid commits are reject
 - Reviews completed within 1 business day
 - Reviewers check: correctness, locator stability, no hard waits, no inline data, no `any` types
 - Authors respond to review comments within 1 business day
+- Use the `test-reviewer` Claude sub-agent for automated pre-review: spawn it via the Claude Code Agent tool targeting the changed files
 
 ## Adding Tests
 
+The fastest path is the `/generate-test` slash command in Claude Code:
+
+```
+/generate-test TC-CART-006: Unauthenticated user accessing cart is redirected to login @negative @P1
+```
+
+This generates a complete, convention-compliant spec. For manual authoring:
+
 1. Tests go in `src/tests/<module>/<module>.spec.ts`
-2. Import `test` and `expect` from `../../configuration/global-test-options`
+2. Import `test` and `expect` from `@config/global-test-options` — never from `@playwright/test` directly
 3. Use `USERS` from `src/test-data/users.ts` — never hardcode credentials
-4. Use factory methods for test data — never inline objects
+4. Use `CheckoutDataFactory` methods — never inline checkout objects
 5. Use `pageManager.on<Page>()` — never instantiate pages directly
 6. Name tests: `TC-<MODULE>-<NNN>: Description @tag @P<priority>`
+7. For unauthenticated tests: `test.use({ storageState: { cookies: [], origins: [] } })`
+8. For alternative users: `test.use({ storageState: AUTH_FILES.PROBLEM_USER })`
 
 ## Adding Page Objects
 
-1. Create `src/pages/<page-name>-page.ts` — kebab-case enforced
-2. Extend `BasePage` (or define independently for login page)
-3. All locators as `readonly` constructor properties
-4. Add lazy getter in `src/object-repository/page-manager.ts`
+The fastest path is the `/add-page` slash command:
+
+```
+/add-page product-detail /product-detail.html
+```
+
+For manual authoring:
+
+1. Create `src/pages/<page-name>.ts` — kebab-case enforced by ls-lint
+2. Extend `BasePage` (or no extension for `LoginPage` — no nav bar)
+3. All locators as `readonly` constructor properties using XPath + `data-test`
+4. `navigate()` must wait for the page's primary element: `await this.element.waitFor({ state: 'visible' })`
+5. Add `URL` constant to `src/utilities/constants.ts`
+6. Add lazy getter to `src/object-repository/page-manager.ts`
+
+## Synchronization Rules
+
+These are hard rules — CI will not tell you, but code reviewers and the `sync-auditor` agent will:
+
+- **Never use `waitForLoadState('networkidle')`** — replace with element visibility wait
+- **Never use `waitForTimeout(ms)`** — find the specific condition and wait for it
+- **In page objects**: `locator.waitFor({ state: 'visible' })` before every interaction
+- **In tests after navigation**: `page.waitForURL(pattern)`
+
+See `.claude/rules/synchronization.md` for the full canonical reference.
+
+## AI Tooling
+
+This project ships with Claude Code slash commands for common SDET tasks. Open Claude Code in this project and use:
+
+| Command | When to use |
+|---|---|
+| `/generate-test <description>` | Before writing a new test spec |
+| `/add-page <name> <url>` | Before creating a new page object |
+| `/fix-failing [TC-ID]` | When a test is failing and you want a diagnosis |
+| `/coverage-gaps [area]` | Before sprint planning — find what's untested |
+| `/detect-flaky [N]` | Before a release — surface unstable tests |
+
+Sub-agents for targeted review tasks:
+- `test-reviewer` — pre-commit review against all conventions
+- `sync-auditor` — full codebase scan for `networkidle`/`waitForTimeout` patterns
+- `locator-auditor` — audit selectors for brittleness
 
 ## Code of Conduct
 

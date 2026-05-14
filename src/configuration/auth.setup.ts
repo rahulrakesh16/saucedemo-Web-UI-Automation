@@ -1,6 +1,6 @@
 import { test as setup } from '@playwright/test';
-import { USERS } from '../test-data/users';
-import { URLS } from '../utilities/constants';
+import { USERS } from '@test-data/users';
+import { URLS } from '@utils/constants';
 import { AUTH_FILES, ensureAuthDir } from './auth-state';
 
 const userAuthEntries = [
@@ -15,7 +15,6 @@ setup('Authenticate all test users', async ({ browser }) => {
   for (const { user, authFile } of userAuthEntries) {
     const context = await browser.newContext();
     const page = await context.newPage();
-
     await page.goto(process.env['BASE_URL'] ?? 'https://www.saucedemo.com');
     await page.locator("//input[@data-test='username']").fill(user.username);
     await page.locator("//input[@data-test='password']").fill(user.password);

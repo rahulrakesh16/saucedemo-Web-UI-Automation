@@ -15,8 +15,9 @@ SauceDemo is a React SPA e-commerce demo app. It has no iframes. The full user f
 | Custom `test` fixture | Injects `pageManager` into every test automatically |
 | `CheckoutDataFactory` builder | Keeps test files free of inline data; generates realistic faker data |
 | `USERS` const object | Single source of truth; prevents credential duplication across specs |
-| No `storageState` | SauceDemo login is fast; no benefit to session caching |
+| Per-user `storageState` via `auth.setup.ts` | Eliminates login overhead per test; enables multi-user parallel execution; each user's session saved to `.auth/<user>.json` |
 | `fullyParallel: true` | Tests are isolated and stateless; safe to run in parallel |
+| Element-based waits only | `locator.waitFor({ state: 'visible' })` is deterministic; `networkidle` is an arbitrary timing heuristic and is banned |
 
 ## Integration Points
 
@@ -46,21 +47,34 @@ USERS constant / CheckoutDataFactory.valid()
 | File | Purpose |
 |---|---|
 | `src/configuration/global-test-options.ts` | Custom `test` with `pageManager` fixture |
+| `src/configuration/auth.setup.ts` | Global setup — authenticates users, saves storage state to `.auth/` |
+| `src/configuration/auth-state.ts` | `AUTH_FILES` constants — paths to per-user storage state files |
 | `src/object-repository/page-manager.ts` | Lazy-loaded page registry |
 | `src/pages/base-page.ts` | Shared header/nav locators and methods |
-| `src/utilities/constants.ts` | WAITS, URLS, PAGE_TITLES, MESSAGES, PRODUCTS |
+| `src/utilities/constants.ts` | WAITS, URLS, PAGE_TITLES, MESSAGES, PRODUCTS, INVENTORY |
+| `src/utilities/page-sync-utility.ts` | `waitForPageLoad` (uses `'load'`, not `networkidle`) and `waitForUrl` |
 | `src/test-data/users.ts` | All SauceDemo user credentials |
 | `src/test-data/checkout-data-factory.ts` | CheckoutInfo builder |
-| `playwright.config.ts` | Playwright config; reads from `profiles/.env.<ENVIRONMENT>` |
+| `playwright.config.ts` | Playwright config; `setup` + `chromium` projects; reads `profiles/.env.<ENVIRONMENT>` |
+| `.claude/rules/synchronization.md` | Canonical wait strategy — banned patterns and correct replacements |
 
 ## Scalability Notes
 
 To add a new page:
 1. Create `src/pages/new-page.ts` extending `BasePage`
-2. Add lazy getter in `src/object-repository/page-manager.ts`
-3. Reference via `pageManager.onNewPage()` in tests
+2. Add URL to `URLS` in `src/utilities/constants.ts`
+3. Add lazy getter in `src/object-repository/page-manager.ts`
+4. Reference via `pageManager.onNewPage()` in tests
+5. Or use `/add-page <name> <url>` Claude Code slash command
 
 To add a new test module:
 1. Create `src/tests/<module>/` directory
-2. Import from `../../configuration/global-test-options`
+2. Import from `@config/global-test-options` (never from `@playwright/test` directly)
 3. Use `USERS` and factory pattern for test data
+4. Or use `/generate-test <description>` Claude Code slash command
+
+To add a new user type with storage state:
+1. Add to `USERS` in `src/test-data/users.ts`
+2. Add to `userAuthEntries` in `src/configuration/auth.setup.ts`
+3. Add `AUTH_FILES` entry in `src/configuration/auth-state.ts`
+4. Reference with `test.use({ storageState: AUTH_FILES.<user> })` in specs

@@ -4,42 +4,64 @@
 
 One or more tests fail in CI or locally.
 
-## Diagnosis Steps
+## Quick Path (Claude Code)
 
-1. **Open the Playwright HTML report**
-   ```bash
-   npx playwright show-report
-   ```
+If you have Claude Code open in this project:
 
-2. **Identify the failure type**
-   - `TimeoutError` → locator not found or page not loaded; check selector or add `waitFor`
-   - `AssertionError` → expected vs actual mismatch; check if app behaviour changed
-   - `NavigationError` → page did not load; check network connectivity or base URL
+```
+/fix-failing TC-<MODULE>-<NNN>
+```
 
-3. **Replay the failure with trace viewer**
-   ```bash
-   npx playwright show-trace test-results/<test-name>/trace.zip
-   ```
+This command reproduces the failure, classifies the root cause, applies a fix, and verifies the suite is green.
 
-4. **Re-run in headed mode for visual inspection**
-   ```bash
-   npx playwright test <test-file> --headed --debug
-   ```
+## Manual Diagnosis Steps
 
-5. **Check for locator staleness**
-   - Verify the `data-test` attribute still exists in the live DOM
-   - Run the DOM extraction script if needed
+### 1. Open the Playwright HTML report
 
-## Remediation
+```bash
+npx playwright show-report
+```
+
+### 2. Identify the failure type
+
+| Error type | Likely cause |
+|---|---|
+| `TimeoutError: locator.waitFor` | Element not found — selector stale or page not ready |
+| `TimeoutError: page.waitForURL` | Navigation did not complete — check `waitForURL` target pattern |
+| `AssertionError` | Expected vs actual mismatch — app behaviour may have changed |
+| `NavigationError` | Page did not load — check network connectivity or `BASE_URL` |
+
+### 3. Replay with trace viewer
+
+```bash
+npx playwright show-trace test-results/<test-name>/trace.zip
+```
+
+### 4. Re-run in headed mode
+
+```bash
+npx playwright test "TC-MOD-NNN" --headed --debug
+```
+
+### 5. Check for locator staleness
+
+Verify the `data-test` attribute still exists on the element in the live SauceDemo DOM. If the attribute changed, update the XPath in the relevant page object constructor.
+
+## Remediation Reference
 
 | Root Cause | Fix |
 |---|---|
-| Locator changed in DOM | Update XPath in the page object |
-| Application behaviour changed | Update assertion in the test spec |
-| Race condition / timing issue | Add `waitFor({ state: 'visible' })` before interaction |
-| Test isolation failure | Verify `beforeEach` resets state; check cart state between tests |
-| Network timeout | Increase `navigationTimeout` in `playwright.config.ts` |
+| Selector changed in DOM | Update XPath in `src/pages/<page>.ts` constructor |
+| Application behaviour changed | Update assertion expected value or `MESSAGES`/`PAGE_TITLES` constant |
+| Missing wait before interaction | Add `await locator.waitFor({ state: 'visible' })` in page object method |
+| Race on navigation | Add `await page.waitForURL(pattern)` in test after the triggering click |
+| Test isolation failure | Verify `beforeEach` resets state; confirm tests are independent |
+| Network timeout | Increase `navigationTimeout` in `playwright.config.ts` `use` block |
+
+**Never fix timing issues with `waitForTimeout` or `networkidle` — they are banned.** See `.claude/rules/synchronization.md` for the correct patterns.
 
 ## Escalation
 
-If the failure cannot be reproduced locally and only happens in CI: check GitHub Actions runner logs for network issues. If the application itself is down, pause the CI run and escalate to the application team.
+- Failure cannot be reproduced locally but consistently fails in CI → check GitHub Actions runner logs for network issues or resource constraints
+- More than 3 tests fail simultaneously → see [Incident Response](incident-response.md) runbook
+- Application appears to be down → pause CI and escalate to the application team

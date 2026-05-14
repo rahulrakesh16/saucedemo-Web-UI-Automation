@@ -1,7 +1,7 @@
-import { test, expect } from '../../configuration/global-test-options';
-import { CheckoutDataFactory } from '../../test-data/checkout-data-factory';
-import { MESSAGES, PRODUCTS, URLS } from '../../utilities/constants';
-import { PageManager } from '../../object-repository/page-manager';
+import { expect, test } from '@config/global-test-options';
+import { CheckoutDataFactory } from '@test-data/checkout-data-factory';
+import { MESSAGES, PRODUCTS, URLS } from '@utils/constants';
+import { PageManager } from '@object-repository/page-manager';
 
 async function goToCheckoutStepOne(pageManager: PageManager): Promise<void> {
   await pageManager.onInventoryPage().navigate();
@@ -11,8 +11,6 @@ async function goToCheckoutStepOne(pageManager: PageManager): Promise<void> {
   await pageManager.onCartPage().proceedToCheckout();
   await pageManager.page.waitForURL(new RegExp(URLS.CHECKOUT_STEP_ONE));
 }
-
-// --- Happy path + order summary ---
 
 test.describe('Checkout Module — Flow', () => {
   test(
@@ -69,8 +67,6 @@ test.describe('Checkout Module — Flow', () => {
     },
   );
 });
-
-// --- Boundary Value Analysis: each required field missing + cancel ---
 
 test.describe('Checkout Module — Form Validation', () => {
   test.beforeEach(async ({ pageManager }) => {

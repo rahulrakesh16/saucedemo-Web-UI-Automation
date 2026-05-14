@@ -1,10 +1,10 @@
 import { Page } from '@playwright/test';
-import { LoginPage } from '../pages/login-page';
-import { InventoryPage } from '../pages/inventory-page';
-import { CartPage } from '../pages/cart-page';
-import { CheckoutStepOnePage } from '../pages/checkout-step-one-page';
-import { CheckoutStepTwoPage } from '../pages/checkout-step-two-page';
-import { CheckoutCompletePage } from '../pages/checkout-complete-page';
+import { LoginPage } from '@pages/login-page';
+import { InventoryPage } from '@pages/inventory-page';
+import { CartPage } from '@pages/cart-page';
+import { CheckoutStepOnePage } from '@pages/checkout-step-one-page';
+import { CheckoutStepTwoPage } from '@pages/checkout-step-two-page';
+import { CheckoutCompletePage } from '@pages/checkout-complete-page';
 
 export class PageManager {
   private readonly _page: Page;

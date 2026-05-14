@@ -14,6 +14,7 @@
     "test:ui": "playwright test --ui",
     "test:login": "playwright test src/tests/login",
     "test:inventory": "playwright test src/tests/inventory",
+    "test:cart": "playwright test src/tests/cart",
     "test:checkout": "playwright test src/tests/checkout",
     "test:e2e": "playwright test src/tests/e2e",
     "lint": "eslint src",
@@ -45,11 +46,5 @@
     "lint-staged": "^16.1.0",
     "prettier": "^3.5.3",
     "typescript": "^5.8.3"
-  },
-  "lint-staged": {
-    "src/**/*.ts": [
-      "npm run ts:check",
-      "npm run lint"
-    ]
   }
 }

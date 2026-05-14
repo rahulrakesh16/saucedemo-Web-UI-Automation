@@ -59,6 +59,22 @@ npm run allure:generate   # Build Allure report
 - Commits must follow Conventional Commits (enforced by commitlint)
 - Max cyclomatic complexity: 10 per function
 
+## Synchronization Policy (hard rules)
+
+- **Banned**: `waitForLoadState('networkidle')`, `waitForTimeout(ms)`, `waitForLoadState('domcontentloaded')` outside PageSyncUtility
+- **In page objects**: `locator.waitFor({ state: 'visible' })` before every interaction
+- **In tests after navigation**: `page.waitForURL(pattern)`
+- **Dynamic content** (badges, counts): `expect(locator).toHaveText(value)` — auto-retries
+- Full canonical reference: `.claude/rules/synchronization.md`
+
+## AI Tooling
+
+Slash commands in `.claude/commands/`: `generate-test`, `detect-flaky`, `add-page`, `coverage-gaps`, `fix-failing`
+
+Sub-agents in `.claude/agents/`: `test-reviewer`, `sync-auditor`, `locator-auditor`, `coverage-reporter`
+
+CLAUDE.md hierarchy: root `CLAUDE.md` (project identity) → `src/pages/`, `src/tests/`, `src/utilities/`, `src/test-data/`, `src/configuration/`, `src/object-repository/`, `.github/` each have their own focused CLAUDE.md.
+
 ## Off-Limits — Never Modify
 
 - `.husky/` hooks without team agreement

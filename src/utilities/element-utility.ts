@@ -1,4 +1,4 @@
-import { Locator, expect } from '@playwright/test';
+import { expect, Locator } from '@playwright/test';
 
 export class ElementUtility {
   async fillField(locator: Locator, value: string): Promise<void> {

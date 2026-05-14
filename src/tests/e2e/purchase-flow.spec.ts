@@ -1,7 +1,7 @@
-import { test, expect } from '../../configuration/global-test-options';
-import { USERS } from '../../test-data/users';
-import { CheckoutDataFactory } from '../../test-data/checkout-data-factory';
-import { MESSAGES, PAGE_TITLES, PRODUCTS, URLS } from '../../utilities/constants';
+import { expect, test } from '@config/global-test-options';
+import { USERS } from '@test-data/users';
+import { CheckoutDataFactory } from '@test-data/checkout-data-factory';
+import { MESSAGES, PAGE_TITLES, PRODUCTS, URLS } from '@utils/constants';
 
 test.use({ storageState: { cookies: [], origins: [] } });
 

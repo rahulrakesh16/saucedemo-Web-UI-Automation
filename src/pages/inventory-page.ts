@@ -15,7 +15,7 @@ export class InventoryPage extends BasePage {
 
   async navigate(): Promise<void> {
     await this.page.goto('/inventory.html');
-    await this.page.waitForLoadState('networkidle');
+    await this.inventoryList.waitFor({ state: 'visible' });
   }
 
   getAddToCartButton(productDataTest: string): Locator {

@@ -1,6 +1,6 @@
 import { Locator, Page } from '@playwright/test';
 import { BasePage } from './base-page';
-import { CheckoutInfo } from '../test-data/checkout-data-factory';
+import { CheckoutInfo } from '@test-data/checkout-data-factory';
 
 export class CheckoutStepOnePage extends BasePage {
   readonly firstNameInput: Locator;
