@@ -1,0 +1,21 @@
+ls:
+  src/pages:
+    .ts: kebab-case
+  src/utilities:
+    .ts: kebab-case
+  src/test-data:
+    .ts: kebab-case
+  src/configuration:
+    .ts: kebab-case
+  src/object-repository:
+    .ts: kebab-case
+  src/tests:
+    .ts: kebab-case
+
+ignore:
+  - node_modules
+  - .git
+  - allure-report
+  - allure-results
+  - playwright-report
+  - test-results

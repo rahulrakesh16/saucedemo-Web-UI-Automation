@@ -1,0 +1,15 @@
+# Global ownership — SDET Lead reviews all changes
+* @rahulrakesh16
+
+# CI/CD pipeline ownership
+.github/workflows/ @rahulrakesh16
+
+# Framework core ownership
+src/configuration/ @rahulrakesh16
+src/object-repository/ @rahulrakesh16
+src/pages/ @rahulrakesh16
+src/utilities/ @rahulrakesh16
+
+# Documentation ownership
+*.md @rahulrakesh16
+docs/ @rahulrakesh16
