@@ -45,4 +45,11 @@ export class InventoryPage extends BasePage {
   async sortBy(value: 'az' | 'za' | 'lohi' | 'hilo'): Promise<void> {
     await this.sortDropdown.selectOption(value);
   }
+
+  async getFirstProductName(): Promise<string> {
+    const name = await this.page
+      .locator("(//div[@data-test='inventory-item'])[1]//div[@data-test='inventory-item-name']")
+      .textContent();
+    return name ?? '';
+  }
 }

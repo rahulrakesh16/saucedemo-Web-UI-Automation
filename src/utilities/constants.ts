@@ -24,6 +24,8 @@ export const PAGE_TITLES = {
 export const MESSAGES = {
   LOGIN_ERROR_INVALID: 'Epic sadface: Username and password do not match any user in this service',
   LOGIN_ERROR_LOCKED: 'Epic sadface: Sorry, this user has been locked out.',
+  LOGIN_ERROR_USERNAME_REQUIRED: 'Epic sadface: Username is required',
+  LOGIN_ERROR_PASSWORD_REQUIRED: 'Epic sadface: Password is required',
   CHECKOUT_ERROR_FIRST_NAME: 'Error: First Name is required',
   CHECKOUT_ERROR_LAST_NAME: 'Error: Last Name is required',
   CHECKOUT_ERROR_POSTAL_CODE: 'Error: Postal Code is required',
@@ -44,4 +46,41 @@ export const PRODUCTS = {
     removeDataTest: 'remove-sauce-labs-bike-light',
     price: '$9.99',
   },
+  BOLT_TSHIRT: {
+    name: 'Sauce Labs Bolt T-Shirt',
+    addToCartDataTest: 'add-to-cart-sauce-labs-bolt-t-shirt',
+    removeDataTest: 'remove-sauce-labs-bolt-t-shirt',
+    price: '$15.99',
+  },
+  FLEECE_JACKET: {
+    name: 'Sauce Labs Fleece Jacket',
+    addToCartDataTest: 'add-to-cart-sauce-labs-fleece-jacket',
+    removeDataTest: 'remove-sauce-labs-fleece-jacket',
+    price: '$49.99',
+  },
+  ONESIE: {
+    name: 'Sauce Labs Onesie',
+    addToCartDataTest: 'add-to-cart-sauce-labs-onesie',
+    removeDataTest: 'remove-sauce-labs-onesie',
+    price: '$7.99',
+  },
+  RED_TSHIRT: {
+    name: 'Test.allTheThings() T-Shirt (Red)',
+    addToCartDataTest: 'add-to-cart-test.allthethings()-t-shirt-(red)',
+    removeDataTest: 'remove-test.allthethings()-t-shirt-(red)',
+    price: '$15.99',
+  },
+} as const;
+
+export const INVENTORY = {
+  TOTAL_PRODUCT_COUNT: 6,
+  SORT_OPTIONS: {
+    NAME_AZ: 'az',
+    NAME_ZA: 'za',
+    PRICE_LOW_HIGH: 'lohi',
+    PRICE_HIGH_LOW: 'hilo',
+  },
+  CHEAPEST_PRODUCT_NAME: 'Sauce Labs Onesie',
+  MOST_EXPENSIVE_PRODUCT_NAME: 'Sauce Labs Fleece Jacket',
+  FIRST_PRODUCT_ZA: 'Test.allTheThings() T-Shirt (Red)',
 } as const;

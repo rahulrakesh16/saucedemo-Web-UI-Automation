@@ -1,6 +1,6 @@
 # SauceDemo Web UI Automation
 
-Production-grade Playwright + TypeScript test automation framework for [SauceDemo](https://www.saucedemo.com), implementing the Page Object Model pattern. Built to replace a 1-week manual regression cycle, enabling a 3-SDET team to ship with confidence.
+Production-grade Playwright + TypeScript test automation framework for [SauceDemo](https://www.saucedemo.com), implementing the Page Object Model pattern.
 
 ## Architecture Summary
 

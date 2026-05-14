@@ -20,12 +20,14 @@ export class CartPage extends BasePage {
     await this.page.waitForLoadState('networkidle');
   }
 
-  getItemName(index: number): Locator {
-    return this.cartItems.nth(index).locator("//div[@data-test='inventory-item-name']");
+  getItemName(position: number): Locator {
+    return this.page.locator(
+      `(//div[@data-test='inventory-item'])[${position + 1}]//div[@data-test='inventory-item-name']`,
+    );
   }
 
-  getItemQuantity(index: number): Locator {
-    return this.cartItems.nth(index).locator("//div[@data-test='item-quantity']");
+  getItemQuantity(position: number): Locator {
+    return this.page.locator(`(//div[@data-test='inventory-item'])[${position + 1}]//div[@data-test='item-quantity']`);
   }
 
   getRemoveButton(productDataTest: string): Locator {

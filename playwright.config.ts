@@ -1,17 +1,12 @@
 import { defineConfig, devices } from '@playwright/test';
 import * as dotenv from 'dotenv';
 import * as path from 'path';
+import { AUTH_FILES } from './src/configuration/auth-state';
 
 const environment = process.env['ENVIRONMENT'] ?? 'local';
 dotenv.config({ path: path.resolve(__dirname, `profiles/.env.${environment}`) });
 
 const isCI = !!process.env['CI'];
-
-const AUTH = {
-  STANDARD_USER: path.resolve('.auth/standard-user.json'),
-  PROBLEM_USER: path.resolve('.auth/problem-user.json'),
-  PERFORMANCE_USER: path.resolve('.auth/performance-glitch-user.json'),
-} as const;
 
 export default defineConfig({
   testDir: './src/tests',
@@ -46,48 +41,17 @@ export default defineConfig({
   },
   projects: [
     {
-      name: 'setup:standard-user',
+      name: 'setup',
       testDir: './src/configuration',
-      testMatch: /auth\.standard-user\.setup\.ts/,
+      testMatch: /auth\.setup\.ts/,
     },
-    {
-      name: 'setup:problem-user',
-      testDir: './src/configuration',
-      testMatch: /auth\.problem-user\.setup\.ts/,
-    },
-    {
-      name: 'setup:performance-user',
-      testDir: './src/configuration',
-      testMatch: /auth\.performance-user\.setup\.ts/,
-    },
-
     {
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: AUTH.STANDARD_USER,
+        storageState: AUTH_FILES.STANDARD_USER,
       },
-      dependencies: ['setup:standard-user'],
-    },
-
-    {
-      name: 'chromium:problem-user',
-      use: {
-        ...devices['Desktop Chrome'],
-        storageState: AUTH.PROBLEM_USER,
-      },
-      dependencies: ['setup:problem-user'],
-      testMatch: /.*problem-user.*\.spec\.ts/,
-    },
-
-    {
-      name: 'chromium:performance-user',
-      use: {
-        ...devices['Desktop Chrome'],
-        storageState: AUTH.PERFORMANCE_USER,
-      },
-      dependencies: ['setup:performance-user'],
-      testMatch: /.*performance.*\.spec\.ts/,
+      dependencies: ['setup'],
     },
   ],
   outputDir: 'test-results',
